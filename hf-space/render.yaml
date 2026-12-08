@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: road-damage-yolo11
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
