@@ -44,7 +44,10 @@ async def predict(file: UploadFile = File(...), model: str = Form("yolo11n"), co
     if model not in DEFAULTS:
         return JSONResponse({"error": "model must be yolo11n or yolo11s"}, status_code=400)
     yolo = load_model(model)
-    image = Image.open(io.BytesIO(await file.read())).convert("RGB")
+    try:
+        image = Image.open(io.BytesIO(await file.read())).convert("RGB")
+    except Exception:
+        return JSONResponse({"error": "Could not read this image. Please upload a JPG or PNG photo (HEIC photos from iPhone are converted to JPG by the website before upload)."}, status_code=400)
     t0 = time.time()
     results = yolo.predict(image, conf=conf, imgsz=640, verbose=False)
     inference_ms = (time.time() - t0) * 1000
